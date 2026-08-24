@@ -1,5 +1,4 @@
-import { requireEnv } from '../config/env';
-import { NotConfiguredError } from '../middleware/errorHandler';
+
 
 // ---------------------------------------------------------------------------
 // Media Resolver Interface
@@ -49,25 +48,15 @@ export interface MediaResolver {
  * IMPORTANT: Do not fake or mock resolved media. The stub must throw so the
  * pipeline fails loudly and the card is marked FAILED with a clear reason.
  */
-const stubResolver: MediaResolver = {
-  async resolve(_url: string): Promise<MediaResolveResult> {
-    // Validate that the key exists first (will throw ConfigurationError if missing)
-    requireEnv('mediaResolverApiKey');
+// stubResolver removed in favor of ytDlpResolver
 
-    // The key is set but no real provider implementation exists yet
-    throw new NotConfiguredError(
-      'MEDIA_RESOLVER_NOT_CONFIGURED',
-      'MEDIA_RESOLVER_API_KEY is set but no provider implementation is wired. ' +
-        'See README section "Wiring the Media Resolver" to connect a real provider.'
-    );
-  },
-};
+import { ytDlpResolver } from './providers/ytDlpResolver';
 
 /**
  * The active media resolver instance used by processReel.ts.
  * Replace `stubResolver` with your real implementation when ready.
  */
-export const mediaResolverService: MediaResolver = stubResolver;
+export const mediaResolverService: MediaResolver = ytDlpResolver;
 
 // ---------------------------------------------------------------------------
 // Temporary file cleanup helper (used by processReel after pipeline completes)

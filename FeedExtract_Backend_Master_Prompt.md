@@ -1,9 +1,3 @@
-# FeedExtract — Backend Master Build Prompt (v1.0)
-
-> Copy-paste this entire document into your AI IDE (Cursor / Antigravity / Windsurf) as the initial project prompt. It is scoped to Phase 1 MVP only, per the FeedExtract Master Spec v2.0. API keys are intentionally left as empty placeholders — do not invent or hardcode any key, secret, or sample credential anywhere in the codebase.
-
----
-
 ## 1. Project Context
 
 Build the backend for **FeedExtract**, a Flutter mobile app that converts shared short-form videos (Instagram Reels first, Phase 1) into structured, searchable knowledge cards.
